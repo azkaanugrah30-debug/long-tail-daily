@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Long Tail Daily — Solana Market Recap</title>
+<meta name="description" content="A daily Solana market recap generated from live CoinGecko onchain data: biggest movers, volume shifts, notable new pools and tokenized stocks.">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <div class="brand">
+      <span class="logo" aria-hidden="true">LT</span>
+      <div>
+        <h1>Long Tail Daily</h1>
+        <p class="tagline">Solana market recap, generated from live CoinGecko data</p>
+      </div>
+    </div>
+    <div class="header-meta">
+      <div class="date" id="recapDate">Loading date…</div>
+      <div class="price-chips">
+        <span class="chip" id="solChip">SOL —</span>
+        <span class="chip" id="btcChip">BTC —</span>
+      </div>
+    </div>
+  </div>
+  <div class="wrap attrib-bar">Data by <a href="https://www.coingecko.com/en/api" target="_blank" rel="noopener">CoinGecko API</a> · Built for the <a href="https://superteam.fun/earn/hackathon/long-tail" target="_blank" rel="noopener">Long Tail Hackathon</a> (CoinGecko API × Superteam)</div>
+</header>
+
+<main class="wrap">
+  <div id="statusBar" class="status" role="status">Loading live data from CoinGecko…</div>
+
+  <section class="card" id="summaryCard">
+    <h2>Today&rsquo;s recap</h2>
+    <p id="summaryText" class="summary-text skeleton-text">Loading today&rsquo;s recap…</p>
+    <div class="stats" id="statRow"></div>
+    <p class="attrib">Data: <a href="https://www.coingecko.com/en/api" target="_blank" rel="noopener">CoinGecko API</a></p>
+  </section>
+
+  <section class="card" id="moversCard">
+    <h2>Biggest movers <span class="sub">Solana trending pools · 24h</span></h2>
+    <div class="two-col">
+      <div>
+        <h3 class="up">Top gainers</h3>
+        <ol id="gainers" class="mover-list"><li class="loading">Loading…</li></ol>
+      </div>
+      <div>
+        <h3 class="down">Top losers</h3>
+        <ol id="losers" class="mover-list"><li class="loading">Loading…</li></ol>
+      </div>
+    </div>
+    <p class="attrib">Data: <a href="https://www.coingecko.com/en/api" target="_blank" rel="noopener">CoinGecko API</a> — onchain trending pools (Solana)</p>
+  </section>
+
+  <section class="card" id="volumeCard">
+    <h2>Volume shifts <span class="sub">24h · Solana trending pools</span></h2>
+    <div class="big-number"><span id="totalVol">—</span><span class="big-label">total 24h volume across trending pools</span></div>
+    <h3>Top pools by 24h volume</h3>
+    <div id="volBars" class="vol-bars"><p class="loading">Loading…</p></div>
+    <div id="buysSells" class="buys-sells"></div>
+    <p class="attrib">Data: <a href="https://www.coingecko.com/en/api" target="_blank" rel="noopener">CoinGecko API</a></p>
+  </section>
+
+  <section class="card" id="newPoolsCard">
+    <h2>Notable new pools <span class="sub">launched in the last 24h · 24h volume &gt; $1,000</span></h2>
+    <div id="newPoolList"><p class="loading">Loading…</p></div>
+    <p class="attrib">Data: <a href="https://www.coingecko.com/en/api" target="_blank" rel="noopener">CoinGecko API</a> — onchain new pools (Solana)</p>
+  </section>
+
+  <section class="card highlight" id="stocksCard">
+    <h2>Long tail: tokenized stocks on Solana</h2>
+    <p class="section-note">Tokenized stocks, ETFs and commodities now trade onchain — the long tail this hackathon is about. These pools from today&rsquo;s trending list involve a tokenized stock.</p>
+    <div id="stockList"><p class="loading">Loading…</p></div>
+    <p class="attrib">Data: <a href="https://www.coingecko.com/en/api" target="_blank" rel="noopener">CoinGecko API</a></p>
+  </section>
+
+  <section class="card" id="bigCapsCard">
+    <h2>Large caps <span class="sub">top 50 by market cap · 24h · stablecoins excluded</span></h2>
+    <div class="two-col">
+      <div>
+        <h3 class="up">Top gainers</h3>
+        <ol id="bigGainers" class="mover-list"><li class="loading">Loading…</li></ol>
+      </div>
+      <div>
+        <h3 class="down">Top losers</h3>
+        <ol id="bigLosers" class="mover-list"><li class="loading">Loading…</li></ol>
+      </div>
+    </div>
+    <p class="attrib">Data: <a href="https://www.coingecko.com/en/api" target="_blank" rel="noopener">CoinGecko API</a></p>
+  </section>
+
+  <section class="card" id="threadCard">
+    <h2>Share it — generate an X thread</h2>
+    <p class="section-note">Turns today&rsquo;s recap into a ready-to-post X thread. Every tweet is built from the live numbers above, each under 280 characters.</p>
+    <div class="thread-actions">
+      <button id="genThread" class="btn primary" type="button">Generate X thread</button>
+      <button id="copyAll" class="btn" type="button" hidden>Copy all tweets</button>
+    </div>
+    <div id="threadOut" class="thread-out"></div>
+    <p class="attrib">Data: <a href="https://www.coingecko.com/en/api" target="_blank" rel="noopener">CoinGecko API</a> · Check the numbers before posting.</p>
+  </section>
+
+  <details class="card api-settings" id="apiSettings">
+    <summary>API settings (optional)</summary>
+    <p class="section-note">The app works without a key (public CoinGecko endpoints). If you have a CoinGecko Pro API key — for example the free Analyst key from the Long Tail Hackathon — paste it here: requests then go to the Pro API (pro-api.coingecko.com) with the x-cg-pro-api-key header, for higher rate limits plus the Pro-only top gainers/losers list. It is stored only in your browser (localStorage) and never leaves your device except in requests to pro-api.coingecko.com.</p>
+    <div class="key-row">
+      <input id="apiKeyInput" type="password" placeholder="CoinGecko API key (optional)" autocomplete="off" spellcheck="false">
+      <button id="saveKey" class="btn" type="button">Save key</button>
+      <button id="clearKey" class="btn danger" type="button">Remove</button>
+    </div>
+    <p id="keyStatus" class="key-status">No API key saved — using public endpoints.</p>
+  </details>
+</main>
+
+<footer class="wrap site-footer">
+  <p><strong>Long Tail Daily</strong> — a daily Solana market recap generator. Market data by <a href="https://www.coingecko.com/en/api" target="_blank" rel="noopener">CoinGecko API</a>. Built for the <a href="https://superteam.fun/earn/hackathon/long-tail" target="_blank" rel="noopener">Long Tail Hackathon</a> (CoinGecko API × Superteam), Analytics, Data &amp; Media track.</p>
+  <p>Solana data: onchain pools and DEX activity on Solana, with links to <a href="https://solscan.io/" target="_blank" rel="noopener">Solscan</a> for verification. Not financial advice — do your own research.</p>
+  <p class="footer-meta"><span id="lastUpdated">Last updated: —</span> · <span id="cacheState">—</span></p>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>
